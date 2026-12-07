@@ -36,15 +36,25 @@
  @media(max-height:560px) and (orientation:landscape){.viewport{min-height:180px}}
 }
 .bbMasked,.bbMasked *{visibility:hidden!important}
-</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BLACKBOX"><meta name="mobile-web-app-capable" content="yes"></head>
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BLACKBOX"><meta name="mobile-web-app-capable" content="yes"><style>
+#configPanel{box-sizing:border-box;width:92%;max-width:480px;max-height:88vh;overflow:auto;background:#101517;color:#eef2f2;border:1px solid var(--mint);border-radius:12px;padding:20px;font:15px var(--sans)}
+#configPanel:not([open]){display:none}#configPanel::backdrop{background:rgba(0,0,0,.82)}
+#configPanel h2{margin:0 0 16px}#configPanel h3{margin:20px 0 10px;font-size:16px}
+#configPanel button{background:#192022;color:inherit;border:1px solid #536164;padding:9px 12px;border-radius:6px;min-height:44px;cursor:pointer}
+#configPanel button:focus{outline:2px solid var(--mint);outline-offset:1px}
+#tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+#tones button{display:flex;align-items:center;text-align:left}#tones i{width:13px;height:13px;flex:none;border-radius:50%;margin-right:6px}#tones b{margin-left:auto;color:var(--mint)}#tones [aria-pressed=true]{border-color:var(--mint)}#backConfig{margin-top:20px}
+html[data-bb-tone] .caseTools .mixLaunch,html[data-bb-tone] #screenHold[data-state=active]{color:var(--mint);border-color:var(--line)}
+html[data-bb-tone] #applyMix{background:var(--mint)}html[data-bb-tone] .led{box-shadow:0 0 9px var(--mint)}
+</style></head>
 <body><div class="app">
 <header class="mast"><div class="brand"><i class="emblem" aria-hidden="true"></i>BLACKBOX</div><span class="version">V13 / FANTASMA</span><span class="status"><i class="led"></i>EN DIRECTO</span><time id="utc" class="sys"></time></header>
-<main><section class="console" aria-label="Operación cinematográfica"><div class="head"><span><b>◈</b> &nbsp;MONITOR DE OPERACIONES</span><span class="caseTools"><button type="button" id="screenHold" aria-live="polite" hidden></button><span id="caseId"></span><button type="button" class="mixLaunch" id="hackLaunch" aria-haspopup="dialog"><span aria-hidden="true">›_</span> Terminal Hack</button><a class="mixLaunch" id="iaLaunch" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-label="IA: abrir ChatGPT en una pesta&#241;a nueva" style="text-decoration:none">IA</a><a href="./crypto.html" class="mixLaunch" id="cryptoLaunch">Crypto</a><button type="button" class="mixLaunch" id="mixLaunch">☷ Mezcla</button></span></div>
+<main><section class="console" aria-label="Operación cinematográfica"><div class="head"><span><b>◈</b> &nbsp;MONITOR DE OPERACIONES</span><span class="caseTools"><button type="button" id="screenHold" aria-live="polite" hidden></button><span id="caseId"></span><button type="button" class="mixLaunch" id="hackLaunch" aria-haspopup="dialog"><span aria-hidden="true">›_</span> Terminal Hack</button><a class="mixLaunch" id="iaLaunch" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-label="IA: abrir ChatGPT en una pesta&#241;a nueva" style="text-decoration:none">IA</a><a href="./crypto.html" class="mixLaunch" id="cryptoLaunch">Crypto</a><button type="button" class="mixLaunch" id="configLaunch" aria-haspopup="dialog">⚙ Configuración</button></span></div>
 <div class="viewport" id="viewport"><canvas id="screen" aria-hidden="true"></canvas><div class="story" id="story"><div class="eyebrow" id="phase"></div><h1 id="title"></h1><p class="desc" id="desc"></p><div class="manifest"><span>RED <b id="sector"></b></span><span>CANAL <b id="channel"></b></span></div></div><div class="scopeTag" id="scopeTag"></div><div class="reticle" id="reticle"></div>
 <nav class="tools visible" id="tools" aria-label="Controles de proyección"><button id="fs"><i aria-hidden="true">⛶</i><span>Pantalla completa</span></button><button id="audio" aria-pressed="false"><i aria-hidden="true">♪</i><span>Sonido off</span></button><button id="follow"><span>Seguir pista</span></button><button id="next"><i aria-hidden="true">▸▸</i><span>Siguiente escena</span></button></nav></div>
 <div class="stage"><b id="phaseId"></b><div class="stages" id="stages" aria-hidden="true"></div><span class="time" id="opTime"></span></div></section>
 <section class="panels" aria-label="Instrumentos"><article class="panel"><div class="head"><span>REGISTRO DE SEÑAL</span><span class="dots">///</span></div><div class="terminal body" id="log"></div></article><article class="panel"><div class="head"><span>ESPECTRO DE FRECUENCIA</span><b id="frequency"></b></div><div class="body"><canvas id="wave" class="wave" aria-hidden="true"></canvas></div></article><article class="panel telemetry"><div class="head"><span>TELEMETRÍA</span><span class="dots">///</span></div><div class="body metrics"><div class="metric">ENLACE <strong id="link"></strong></div><div class="metric">PORTADORA <strong id="power"></strong></div><div class="metric">EXPEDIENTES <strong id="archive"></strong></div></div></article></section></main>
-<footer class="foot"><span>BLACKBOX STUDIO &nbsp;/&nbsp; SIMULACIÓN LOCAL</span><span id="sideWork" hidden></span><span id="uptime"></span></footer></div><div id="mixSheet" class="sheet" role="dialog" aria-labelledby="mixTitle" aria-modal="true" hidden><section class="mixCard">
+<footer class="foot"><span>BLACKBOX STUDIO &nbsp;/&nbsp; SIMULACIÓN LOCAL</span><span id="sideWork" hidden></span><span id="uptime"></span></footer></div><dialog id="configPanel" aria-labelledby="configTitle"><h2 id="configTitle">Configuración</h2><button type="button" class="mixLaunch" id="mixLaunch">☷ Mezcla</button><h3>Color de BlackBox</h3><div id="tones"><button type="button" class="tone" data-tone="verde" aria-pressed="false"><i style="background:#a5ffd3"></i>Verde clásico<b aria-hidden="true"></b></button><button type="button" class="tone" data-tone="azul" aria-pressed="false"><i style="background:#8cbcff"></i>Azul<b aria-hidden="true"></b></button><button type="button" class="tone" data-tone="cian" aria-pressed="false"><i style="background:#64edfa"></i>Cian<b aria-hidden="true"></b></button><button type="button" class="tone" data-tone="violeta" aria-pressed="false"><i style="background:#cda4ff"></i>Violeta<b aria-hidden="true"></b></button><button type="button" class="tone" data-tone="rojo" aria-pressed="false"><i style="background:#ff9c9c"></i>Rojo<b aria-hidden="true"></b></button><button type="button" class="tone" data-tone="ambar" aria-pressed="false"><i style="background:#ffce78"></i>Ámbar<b aria-hidden="true"></b></button></div><button id="backConfig" type="button">Volver a BlackBox</button></dialog><div id="mixSheet" class="sheet" role="dialog" aria-labelledby="mixTitle" aria-modal="true" hidden><section class="mixCard">
 <header><div><div class="eyebrow">BLACKBOX / CONTROL DE PROYECCIÓN</div><h2 id="mixTitle">Mezcla de sesión</h2></div><button id="dismiss" type="button" aria-label="Cerrar ajustes">×</button></header>
 <div class="mixBody">
 <div class="mixGrid">
@@ -79,4 +89,27 @@
 if('serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:'){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
+</script><script>
+(function(){
+ var panel=document.getElementById('configPanel'), launch=document.getElementById('configLaunch'), mix=document.getElementById('mixLaunch'), sheet=document.getElementById('mixSheet');
+ var buttons=panel.querySelectorAll('[data-tone]'), root=document.documentElement, fromSettings=false;
+ function selectTone(key){
+  var selected=panel.querySelector('[data-tone="verde"]');
+  for(var i=0;i<buttons.length;i++) if(buttons[i].dataset.tone===key) selected=buttons[i];
+  for(var j=0;j<buttons.length;j++){
+   var active=buttons[j]===selected;
+   buttons[j].setAttribute('aria-pressed',String(active));buttons[j].lastElementChild.textContent=active?'✓':'';
+  }
+  if(selected.dataset.tone==='verde'){root.removeAttribute('data-bb-tone');root.style.removeProperty('--mint');root.style.removeProperty('--line');}
+  else {root.dataset.bbTone=selected.dataset.tone;var rgb=selected.firstElementChild.style.backgroundColor;root.style.setProperty('--mint',rgb);root.style.setProperty('--line',rgb.replace('rgb(','rgba(').replace(')',',0.42)'));}
+ }
+ var saved='verde';try{saved=localStorage.getItem('blackbox.color')||saved;}catch(e){}selectTone(saved);
+ for(var i=0;i<buttons.length;i++) buttons[i].onclick=function(){var key=this.dataset.tone;selectTone(key);try{localStorage.setItem('blackbox.color',key);}catch(e){}};
+ function openConfig(){if(panel.showModal)panel.showModal();else panel.setAttribute('open','');mix.focus();}
+ function closeConfig(){if(panel.close)panel.close();else panel.removeAttribute('open');launch.focus();}
+ launch.onclick=openConfig;document.getElementById('backConfig').onclick=closeConfig;
+ panel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeConfig();}});
+ mix.addEventListener('click',function(){fromSettings=true;closeConfig();},true);
+ new MutationObserver(function(){if(sheet.hidden&&fromSettings){fromSettings=false;openConfig();}}).observe(sheet,{attributes:true,attributeFilter:['hidden']});
+})();
 </script></body></html>
