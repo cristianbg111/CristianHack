@@ -1,7 +1,7 @@
 'use strict';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='blackbox-pwa:'+ROOT.href+':';
-const CACHE=PREFIX+'acc82bc94bd92b';
+const CACHE=PREFIX+'736908a021e16f';
 const paths=["apple-touch-icon.png", "crypto.html", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.webmanifest"];
 const urls=new Set(paths.map(p=>new URL(p,ROOT).href));
 self.addEventListener('install',event=>{
